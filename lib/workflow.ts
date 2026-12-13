@@ -26,7 +26,7 @@ export const sendEmail = async ({
       provider: resend({ token: config.env.resendToken }),
     },
     body: {
-      from: "Divyanshu <noreply@mail.divyanshusahu.com>",
+      from: "Divyanshu <noreply@email.divyanshusahu.com>",
       to: [email],
       subject,
       html: message,
