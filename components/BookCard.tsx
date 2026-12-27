@@ -4,6 +4,13 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { Button } from "./ui/button";
 
+interface BookCardProps extends Pick<
+  Book,
+  "id" | "title" | "genre" | "coverColor" | "coverUrl"
+> {
+  isLoanedBook?: boolean;
+}
+
 const BookCard = ({
   id,
   title,
@@ -11,7 +18,7 @@ const BookCard = ({
   coverColor,
   coverUrl,
   isLoanedBook = false,
-}: Book) => (
+}: BookCardProps) => (
   <li className={cn(isLoanedBook && "xs:w-52 w-full")}>
     <Link
       href={`/books/${id}`}
